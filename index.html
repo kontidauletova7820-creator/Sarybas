@@ -372,6 +372,50 @@ details .timeline time{font-size:24px}
   .tree .sons{--row:44px;--rg:10px;--cg:36px}
   .tree .sons .sons-tree li{font-size:18px;padding:0 4px}
 }
+
+/* Ұлдарға сілтеме */
+.tree .sons .sons-tree li{padding:0}
+.sons-tree li a{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;padding:0 10px;color:inherit;text-decoration:none;border-radius:999px}
+.sons-tree li a:hover{background:#fff}
+.sons-tree .go{font-family:var(--text);font-size:15px;color:var(--gold);font-weight:600}
+
+/* Тармақтар */
+.branches-sec{background:#f8f4e9}
+.branches{margin-top:56px}
+.branch{background:#fff;border:1px solid rgba(13,59,46,.16);border-radius:8px;overflow:hidden;break-inside:avoid;margin:0 0 20px;scroll-margin-top:76px}
+.branch:target{outline:3px solid var(--gold);outline-offset:2px}
+.branch header{background:var(--green);color:var(--gold-soft);font-family:var(--display);font-size:26px;line-height:1.2;padding:14px 20px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.branch header span{font-family:var(--text);font-size:15px;color:#b9c4bc}
+.branch header small,.subbr h4 small{margin-left:auto;font-family:var(--text);font-size:14px;color:#b9c4bc;font-weight:400}
+.branch>.kin,.branch>.none{padding:14px 20px 16px}
+.none{margin:0;color:#6b6a5c;font-style:italic}
+.cols{columns:2;column-gap:20px}
+.kin{list-style:none;margin:0;padding:0}
+.kin li{position:relative;padding:4px 0 4px 30px;font-size:18px;line-height:1.55}
+.kin li::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:var(--gold)}
+.kin li:last-child::before{bottom:auto;height:19px}
+.kin li::after{content:"";position:absolute;left:9px;top:18px;width:14px;height:2px;background:var(--gold)}
+.alt{color:#7c7a66;font-size:15px}
+.trail{display:inline-block;margin-left:4px;font-size:15px;color:var(--green);font-weight:500;text-underline-offset:3px}
+.subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.subbr{padding:16px 20px 18px}
+.subbr+.subbr{border-left:1px solid rgba(13,59,46,.14)}
+.subbr h4{margin:0 0 8px;font-family:var(--display);font-weight:500;font-size:23px;color:var(--green);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.subbr h4 small{color:var(--clay)}
+.subbr h4 .alt{font-family:var(--text)}
+.more-sons{margin:0;padding:14px 20px;border-top:1px dashed rgba(116,89,58,.5);font-size:16px;color:var(--clay)}
+@media (max-width:900px){
+  .subs{grid-template-columns:1fr}
+  .subbr+.subbr{border-left:0;border-top:1px solid rgba(13,59,46,.14)}
+  .cols{columns:1}
+}
+@media (max-width:520px){
+  .branch header{font-size:23px;padding:12px 16px}
+  .branch>.kin,.branch>.none,.subbr{padding-left:14px;padding-right:14px}
+  .kin li{font-size:17px}
+  .sons-tree li a{gap:4px;padding:0 4px}
+  .sons-tree .go{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -382,6 +426,7 @@ details .timeline time{font-size:24px}
     <a class="brand" href="#top"><img src="img/logo.png" alt="" width="36" height="36">Сарыбас</a>
     <ul>
       <li><a href="#ru">Ру туралы</a></li>
+      <li><a href="#tarmaq">Тармақтар</a></li>
       <li><a href="#baba">Тарих</a></li>
       <li><a href="#maqsat">Мақсат</a></li>
       <li><a href="#mura">Мұра</a></li>
@@ -415,7 +460,7 @@ details .timeline time{font-size:24px}
       <hr class="rule">
       <h2>Сарыбас атасы</h2>
       <p class="intro">Сарыбас – Кіші жүз, Байұлы бірлестігіндегі Алаша руының атасы. Шежіре бойынша ол Құдайқұлдың немересі, Көбектің ұлы. Алашаның ұраны болған Байбарақ батыр – Сарыбастың әкесі Көбекпен бірге туған.</p>
-      <p>Сарыбастан он ұл тарайды. Бұл бет сол әулеттің шежіресін, тарихын және бүгінгі тынысын бір жерге жинайды.</p>
+      <p>Сарыбастан он ұл тарайды. Ұлдың атын бассаңыз, оның балаларына көшесіз. Бұл бет сол әулеттің шежіресін, тарихын және бүгінгі тынысын бір жерге жинайды.</p>
       <dl class="clanfacts">
         <dt>Жүз</dt><dd>Кіші жүз</dd>
         <dt>Бірлестік</dt><dd>Байұлы</dd>
@@ -445,18 +490,75 @@ details .timeline time{font-size:24px}
       <div class="sons">
         <p class="sons-label">Сарыбастың он ұлы</p>
         <ul class="sons-tree">
-          <li>Байтоқа</li>
-          <li>Қожаберген</li>
-          <li>Бопай</li>
-          <li>Байназар</li>
-          <li>Қожаназар</li>
-          <li>Әжібай</li>
-          <li>Қойлыбай</li>
-          <li>Майлыбай</li>
-          <li>Сәнкібай</li>
-          <li>Самамбет</li>
+          <li><a href="#ul-baitoqa" aria-label="Байтоқа ұрпағын көру">Байтоқа<span class="go" aria-hidden="true">↓</span></a></li>
+          <li><a href="#ul-qozhabergen" aria-label="Қожаберген ұрпағын көру">Қожаберген<span class="go" aria-hidden="true">↓</span></a></li>
+          <li><a href="#ul-bopai" aria-label="Бопай ұрпағын көру">Бопай<span class="go" aria-hidden="true">↓</span></a></li>
+          <li><a href="#ul-bainazar" aria-label="Байназар ұрпағын көру">Байназар<span class="go" aria-hidden="true">↓</span></a></li>
+          <li><a href="#ul-qozhanazar" aria-label="Қожаназар ұрпағын көру">Қожаназар<span class="go" aria-hidden="true">↓</span></a></li>
+          <li><a href="#ul-azhibai" aria-label="Әжібай ұрпағын көру">Әжібай<span class="go" aria-hidden="true">↓</span></a></li>
+          <li><a href="#ul-qoilybai" aria-label="Қойлыбай ұрпағын көру">Қойлыбай<span class="go" aria-hidden="true">↓</span></a></li>
+          <li><a href="#ul-mailybai" aria-label="Майлыбай ұрпағын көру">Майлыбай<span class="go" aria-hidden="true">↓</span></a></li>
+          <li><a href="#ul-sankibai" aria-label="Сәнкібай ұрпағын көру">Сәнкібай<span class="go" aria-hidden="true">↓</span></a></li>
+          <li><a href="#ul-samambet" aria-label="Самамбет ұрпағын көру">Самамбет<span class="go" aria-hidden="true">↓</span></a></li>
         </ul>
         <p class="open-note">Әр ұлдан тараған тармақтар шежіре жиналған сайын толықтырылады.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec branches-sec" id="tarmaq">
+  <div class="wrap">
+    <hr class="rule">
+    <h2>Сарыбас ұлдарының ұрпағы</h2>
+    <p class="intro">Әр ұлдың астындағы тізім – оның балалары. Жақшада есімнің басқа жазылулары берілген. Өз атаңызды тапсаңыз, тармақты әрі қарай жалғастыруға көмектесіңіз.</p>
+    <div class="branches">
+      <article class="branch wide" id="ul-baitoqa">
+        <header><span>Сарыбас →</span> Байтоқа</header>
+        <div class="subs">
+          <div class="subbr"><h4>Қабылан <span class="alt">(Қоблан, Қобылан)</span><small>5 ұл</small></h4><ul class="kin"><li>Бірәлі</li><li>Сертай <span class="alt">(Сартай; жаңа: Серғазы)</span></li><li>Жанке <span class="alt">(Жәңке; жаңа: Мәңке)</span></li><li>Есқара <span class="alt">(жаңа: Ескара)</span></li><li>Дорба</li></ul></div>
+          <div class="subbr"><h4>Тұтқыш<small>6 ұл</small></h4><ul class="kin"><li>Заманбек</li><li>Нысанбек <span class="alt">(Асанбек; жаңа: Нәсембек)</span></li><li>Әуелбек</li><li>Өткелбек <a class="trail" href="#tulga">→ Баянас → Батыраш → Талап</a></li><li>Шыныбек</li><li>Ынтыбек</li></ul></div>
+          <div class="subbr"><h4>Аманғали <span class="alt">(Аманқұл)</span><small>4 ұл</small></h4><ul class="kin"><li>Бұзаубай</li><li>Құнанбай</li><li>Өтебелі <span class="alt">(Өтебай)</span></li><li>Алты-аяқ <span class="alt">(жаңа: Алтыаяқ)</span> <a class="trail" href="#urpaq">→ бүгінгі ұрпағы</a></li></ul></div>
+        </div>
+        <p class="more-sons">Байтоқаның өзге ұлдары – Таңатар, Шыңғырлау, Бөрті. Олардың ұрпағы шежіренің келесі бөлігінде қосылады.</p>
+      </article>
+      <div class="cols">
+      <article class="branch" id="ul-qozhabergen">
+        <header><span>Сарыбас →</span> Қожаберген<small>6 ұл</small></header>
+        <ul class="kin"><li>Арықбай</li><li>Қонақбай <span class="alt">(жаңа: Құрақбай)</span></li><li>Елекбай <span class="alt">(жаңа: Еленбай)</span></li><li>Бұхар <span class="alt">(жаңа: Бұқар)</span></li><li>Көнек <span class="alt">(жаңа: Кекен)</span></li><li>Боздақ</li></ul>
+      </article>
+      <article class="branch" id="ul-bopai">
+        <header><span>Сарыбас →</span> Бопай<small>7 ұл</small></header>
+        <ul class="kin"><li>Тұрдалы <span class="alt">(Тұрдәлі)</span></li><li>Жанан</li><li>Тау</li><li>Әти</li><li>Чой <span class="alt">(жаңа: Шой)</span></li><li>Кенже</li><li>Мағыр</li></ul>
+      </article>
+      <article class="branch" id="ul-bainazar">
+        <header><span>Сарыбас →</span> Байназар<small>4 ұл</small></header>
+        <ul class="kin"><li>Сапақ</li><li>Саңырақ</li><li>Жанбөбек</li><li>Орақ</li></ul>
+      </article>
+      <article class="branch" id="ul-qozhanazar">
+        <header><span>Сарыбас →</span> Қожаназар<small>4 ұл</small></header>
+        <ul class="kin"><li>Жанайдар</li><li>Айдарбек</li><li>Бөпежан</li><li>Бөдене</li></ul>
+      </article>
+      <article class="branch" id="ul-azhibai">
+        <header><span>Сарыбас →</span> Әжібай<small>3 ұл</small></header>
+        <ul class="kin"><li>Жаманке <span class="alt">(Жәмәнке; жаңа: Жәменке)</span></li><li>Жұма <span class="alt">(Жұме)</span></li><li>Елубай <span class="alt">(Елеубай)</span></li></ul>
+      </article>
+      <article class="branch" id="ul-qoilybai">
+        <header><span>Сарыбас →</span> Қойлыбай<small>3 ұл</small></header>
+        <ul class="kin"><li>Майемір <span class="alt">(Майемер)</span></li><li>Меңдібек <span class="alt">(Мендібек)</span></li><li>Тұрар</li></ul>
+      </article>
+      <article class="branch" id="ul-mailybai">
+        <header><span>Сарыбас →</span> Майлыбай<small>2 ұл</small></header>
+        <ul class="kin"><li>Мергенбай</li><li>Қарақұл <span class="alt">(жаңа: Барақұл)</span></li></ul>
+      </article>
+      <article class="branch" id="ul-sankibai">
+        <header><span>Сарыбас →</span> Сәнкібай</header>
+        <p class="none">Ұрпағы жазылмаған</p>
+      </article>
+      <article class="branch" id="ul-samambet">
+        <header><span>Сарыбас →</span> Самамбет</header>
+        <p class="none">Ұрпағы жазылмаған</p>
+      </article>
       </div>
     </div>
   </div>
