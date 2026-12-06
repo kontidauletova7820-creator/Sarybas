@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сарыбас – Алаша руының Сарыбас атасы</title>
-<meta name="description" content="Алаша руының Сарыбас атасынан тараған әулеттің шежіресі, тарихи мұрасы, тұлғалары мен қор марапаттары.">
+<meta name="description" content="Алаша руының Сарыбас атасынан тараған әулеттің шежіресі: Алашадан Сарыбасқа дейінгі ата тізбегі, Сарыбастың он ұлы, тарихи мұрасы, тұлғалары мен қор марапаттары.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Noto+Serif+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -310,6 +310,50 @@ details .timeline time{font-size:24px}
 .sons li{background:var(--green);color:var(--gold-soft);font-family:var(--display);font-size:21px;letter-spacing:.03em;text-align:center;padding:9px 8px;border-radius:999px}
 .sons li:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}
 .sons .open-note{background:transparent;border:1.5px dashed var(--clay);color:var(--clay);font-weight:400;font-size:15px;margin-top:14px;padding:12px 16px;border-radius:14px}
+
+/* Шежіре ағашы */
+.lineage .wrap{grid-template-columns:minmax(0,1fr) minmax(0,520px);align-items:start}
+.ru-text{position:sticky;top:110px}
+.ru-text p:not(.intro){max-width:30em;margin-top:18px}
+.tree{--g:var(--gold);--gap:18px;width:100%;max-width:520px;margin:0 auto}
+.spine{list-style:none;margin:0 auto;padding:0;width:min(100%,300px)}
+.spine li,.kids li,.sons li{font-family:var(--display);text-align:center;border-radius:999px;position:relative}
+.spine li{background:#f8f4e9;border:1px solid rgba(13,59,46,.3);color:var(--green);font-size:22px;padding:8px 14px;margin-top:var(--gap)}
+.spine li:first-child{margin-top:0}
+.spine li+li::before{content:"";position:absolute;left:50%;top:calc(-1 * var(--gap) - 1px);width:2px;margin-left:-1px;height:var(--gap);background:var(--g)}
+.spine li.key,.kids li.key{background:var(--green);border-color:var(--green);color:var(--gold-soft)}
+.kids{list-style:none;padding:0;margin:calc(var(--gap) * 2) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+.kids::before{content:"";position:absolute;left:50%;top:calc(-2 * var(--gap));height:var(--gap);width:2px;margin-left:-1px;background:var(--g)}
+.kids::after{content:"";position:absolute;top:calc(-1 * var(--gap));height:2px;left:calc((100% - 30px) / 8);right:calc((100% - 30px) / 8);background:var(--g)}
+.kids li{background:#f8f4e9;border:1px solid rgba(13,59,46,.3);color:var(--green);font-size:19px;padding:8px 4px}
+.kids li::before{content:"";position:absolute;left:50%;top:calc(-1 * var(--gap) - 1px);width:2px;margin-left:-1px;height:var(--gap);background:var(--g)}
+.kids li.uran{background:var(--gold);border-color:var(--gold);padding:0}
+.kids li.uran a{display:block;padding:8px 4px;color:var(--green-deep);text-decoration:none;border-radius:999px}
+.kids li.uran a:hover{background:var(--gold-soft)}
+.elbow{position:relative;height:calc(var(--gap) * 2)}
+.elbow::before{content:"";position:absolute;top:0;left:calc((100% - 30px) / 8 - 1px);width:calc(50% - (100% - 30px) / 8 + 2px);height:var(--gap);border-left:2px solid var(--g);border-bottom:2px solid var(--g)}
+.elbow::after{content:"";position:absolute;left:50%;margin-left:-1px;top:var(--gap);height:var(--gap);width:2px;background:var(--g)}
+.sar{width:200px;height:200px;margin:0 auto;border-radius:50%;background:var(--green-deep);border:6px double var(--gold);display:grid;place-content:center;text-align:center;font-family:var(--display);font-size:34px;line-height:1.1;color:var(--gold-soft)}
+.sar small{display:block;font-family:var(--text);font-size:14px;color:#b9c4bc;margin-bottom:6px}
+.tree .sons{width:100%;max-width:none;padding-top:var(--gap);margin-top:0}
+.tree .sons::before{width:2px;margin-left:-1px;height:var(--gap)}
+.tree .sons li{background:var(--green);color:var(--gold-soft);font-size:21px}
+.tree .sons li:last-child{grid-column:auto;justify-self:stretch;width:auto}
+@media (max-width:900px){
+  .lineage .wrap{grid-template-columns:1fr}
+  .ru-text{position:static}
+}
+@media (max-width:520px){
+  .tree{--gap:14px}
+  .spine li{font-size:20px}
+  .kids{gap:6px}
+  .kids::after{left:calc((100% - 18px) / 8);right:calc((100% - 18px) / 8)}
+  .elbow::before{left:calc((100% - 18px) / 8 - 1px);width:calc(50% - (100% - 18px) / 8 + 2px)}
+  .kids li{font-size:15px;padding:7px 2px}
+  .kids li.uran a{padding:7px 2px}
+  .sar{width:170px;height:170px;font-size:30px}
+  .tree .sons li{font-size:19px}
+}
 </style>
 </head>
 <body>
@@ -349,10 +393,11 @@ details .timeline time{font-size:24px}
 
 <section class="sec lineage" id="ru">
   <div class="wrap">
-    <div>
+    <div class="ru-text">
       <hr class="rule">
       <h2>Сарыбас атасы</h2>
-      <p class="intro">Сарыбас – Кіші жүздің Байұлы бірлестігіне кіретін Алаша руының бір атасы. Оның ұлы Байтоқадан он бір ұл тарайды. Бұл бет сол әулеттің шежіресін, тарихын және бүгінгі тынысын бір жерге жинайды.</p>
+      <p class="intro">Сарыбас – Кіші жүз, Байұлы бірлестігіндегі Алаша руының атасы. Шежіре бойынша ол Құдайқұлдың немересі, Көбектің ұлы. Алашаның ұраны болған Байбарақ батыр – Сарыбастың әкесі Көбекпен бірге туған.</p>
+      <p>Сарыбастан он ұл тарайды. Бұл бет сол әулеттің шежіресін, тарихын және бүгінгі тынысын бір жерге жинайды.</p>
       <dl class="clanfacts">
         <dt>Жүз</dt><dd>Кіші жүз</dd>
         <dt>Бірлестік</dt><dd>Байұлы</dd>
@@ -360,27 +405,40 @@ details .timeline time{font-size:24px}
         <dt>Ұран</dt><dd>Байбарақ</dd>
       </dl>
     </div>
-    <div>
-      <ol class="chain" aria-label="Сарыбастан тараған тармақ">
-        <li class="root"><span><small>Алаша руы</small>Сарыбас</span></li>
-        <li>Байтоқа</li>
+
+    <div class="tree" role="group" aria-label="Алаша – Сарыбас шежіресі">
+      <ol class="spine" aria-label="Ата тізбегі, Алашадан Құдайқұлға дейін">
+        <li>Алаша</li>
+        <li>Атымыс</li>
+        <li>Тоқберлі</li>
+        <li>Сары</li>
+        <li>Қожамберлі</li>
+        <li>Құдайберді</li>
+        <li class="key">Құдайқұл</li>
       </ol>
+      <ul class="kids" aria-label="Құдайқұлдың ұлдары">
+        <li class="key">Көбек</li>
+        <li class="uran"><a href="#baba">Байбарақ</a></li>
+        <li>Жомарт</li>
+        <li>Малбасар</li>
+      </ul>
+      <div class="elbow" aria-hidden="true"></div>
+      <div class="sar"><span><small>Көбек ұлы</small>Сарыбас</span></div>
       <div class="sons">
-        <p>Байтоқаның он бір ұлы</p>
+        <p>Сарыбастың он ұлы</p>
         <ul>
-          <li>Қоблан</li>
-          <li>Тұтқыш</li>
+          <li>Байтоқа</li>
+          <li>Қожаберген</li>
+          <li>Бопай</li>
           <li>Байназар</li>
           <li>Қожаназар</li>
+          <li>Әжібай</li>
           <li>Қойлыбай</li>
           <li>Майлыбай</li>
-          <li>Әжібай</li>
-          <li>Таңатар</li>
-          <li>Шыңғырлау</li>
-          <li>Бөрті</li>
-          <li>Аманғали</li>
+          <li>Сәнкібай</li>
+          <li>Самамбет</li>
         </ul>
-        <p class="open-note">Сарыбастың өзге тармақтары шежіре жиналған сайын толықтырылады.</p>
+        <p class="open-note">Әр ұлдан тараған тармақтар шежіре жиналған сайын толықтырылады.</p>
       </div>
     </div>
   </div>
