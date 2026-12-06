@@ -473,6 +473,21 @@ html:not(.js) .pane-close{display:none}
 .tree .sons .son-panel ul.kin{display:block;margin:0;padding:0;gap:0;columns:auto}
 .tree .sons .son-panel .kin li{background:none;color:var(--ink);font-family:var(--text);font-size:17.5px;letter-spacing:0;text-align:left;border-radius:0;padding:4px 0 4px 30px;width:auto;justify-self:auto;grid-column:auto;line-height:1.55}
 .tree .sons .son-panel .alt{color:#7c7a66;font-size:14.5px}
+
+/* Кеңес терезесі */
+.tree .sons{position:relative}
+.hint{position:absolute;z-index:3;top:-4px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;background:var(--green-deep);color:var(--gold-soft);border:1px solid var(--gold);border-radius:12px;padding:10px 8px 10px 16px;font-size:15.5px;line-height:1.35;box-shadow:0 14px 26px -14px rgba(8,42,32,.8)}
+.hint::after{content:"";position:absolute;left:50%;bottom:-8px;width:14px;height:14px;margin-left:-7px;background:var(--green-deep);border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:rotate(45deg)}
+.hint[hidden]{display:none}
+.hint-close{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(227,207,149,.45);background:transparent;color:var(--gold-soft);font-size:20px;line-height:1;cursor:pointer}
+.hint-close:hover{background:rgba(227,207,149,.14)}
+.hint-close:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){
+  .hint:not([hidden]){animation:hint-in .45s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes hint-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+}
+@media (max-width:520px){.hint{font-size:14.5px;padding:8px 6px 8px 12px}}
+.hint:not([hidden]) + .sons-label{visibility:hidden}
 </style>
 </head>
 <body>
@@ -541,6 +556,10 @@ html:not(.js) .pane-close{display:none}
       <div class="elbow" aria-hidden="true"></div>
       <div class="sar"><span><small>Көбек ұлы</small>Сарыбас</span></div>
       <div class="sons">
+        <div class="hint" id="tree-hint" role="status" hidden>
+          <span>Шежірені толық көру үшін басыңыз</span>
+          <button type="button" class="hint-close" aria-label="Кеңесті жабу">×</button>
+        </div>
         <p class="sons-label">Сарыбастың он ұлы</p>
         <ul class="sons-tree">
           <li><button type="button" data-son="baitoqa" aria-expanded="false" aria-controls="p-baitoqa">Байтоқа<span class="go" aria-hidden="true"></span></button></li>
@@ -899,7 +918,19 @@ html:not(.js) .pane-close{display:none}
   btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('aria-expanded')==='true'?null:b.dataset.son,true);});});
   panel.querySelector('.pane-close').addEventListener('click',function(){var cur=btns.filter(function(b){return b.getAttribute('aria-expanded')==='true';})[0];show(null);if(cur)cur.focus();});
   panel.style.scrollMarginTop='80px';
-  show('baitoqa',false);
+  show(null);
+  var hint=document.getElementById('tree-hint'),KEY='sarybas-hint-closed',closed=false;
+  try{closed=localStorage.getItem(KEY)==='1';}catch(e){}
+  function hideHint(remember){if(!hint)return;hint.hidden=true;if(remember){try{localStorage.setItem(KEY,'1');}catch(e){}}}
+  if(hint&&!closed){
+    var reveal=function(){hint.hidden=false;};
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){reveal();io.disconnect();}});},{threshold:.4});
+      io.observe(document.querySelector('.sons-tree'));
+    } else reveal();
+    hint.querySelector('.hint-close').addEventListener('click',function(){hideHint(true);});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){hideHint(true);});});
 })();
 </script>
 </body>
