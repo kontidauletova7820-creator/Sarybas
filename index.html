@@ -354,6 +354,24 @@ details .timeline time{font-size:24px}
   .sar{width:170px;height:170px;font-size:30px}
   .tree .sons li{font-size:19px}
 }
+
+/* Сарыбастың он ұлы: схемадағыдай екі баған, ортада діңгек */
+.tree .sons{padding-top:0;--row:50px;--rg:12px;--cg:56px}
+.tree .sons::before{display:none}
+.tree .sons>p.sons-label{background:none;color:var(--green);font-weight:600;font-size:15px;text-align:left;padding:0 0 0 calc(50% + 16px);margin:0;height:52px;display:flex;align-items:center;border-radius:0;position:relative}
+.tree .sons>p.sons-label::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--g)}
+.tree .sons ul.sons-tree{list-style:none;margin:0;padding:0;display:grid;gap:0;grid-auto-flow:column;grid-template-rows:repeat(5,var(--row));grid-template-columns:1fr 1fr;row-gap:var(--rg);column-gap:var(--cg);position:relative}
+.sons-tree::before{content:"";position:absolute;left:50%;width:2px;margin-left:-1px;top:0;bottom:calc(var(--row) / 2);background:var(--g)}
+.tree .sons .sons-tree li{background:#f8f4e9;border:1px solid rgba(13,59,46,.3);color:var(--green);font-size:21px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 8px;grid-column:auto;justify-self:stretch;width:auto}
+.sons-tree li::after{content:"";position:absolute;top:50%;height:2px;margin-top:-1px;width:calc(var(--cg) / 2);background:var(--g)}
+.sons-tree li:nth-child(-n+5)::after{right:calc(-1 * var(--cg) / 2 - 1px)}
+.sons-tree li:nth-child(n+6)::after{left:calc(-1 * var(--cg) / 2 - 1px)}
+.sons-tree li:nth-child(-n+5)::before{content:"";position:absolute;top:50%;right:calc(-1 * var(--cg) / 2 - 4px);width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--gold);z-index:1}
+.tree .sons .open-note{margin-top:22px}
+@media (max-width:520px){
+  .tree .sons{--row:44px;--rg:10px;--cg:36px}
+  .tree .sons .sons-tree li{font-size:18px;padding:0 4px}
+}
 </style>
 </head>
 <body>
@@ -425,8 +443,8 @@ details .timeline time{font-size:24px}
       <div class="elbow" aria-hidden="true"></div>
       <div class="sar"><span><small>Көбек ұлы</small>Сарыбас</span></div>
       <div class="sons">
-        <p>Сарыбастың он ұлы</p>
-        <ul>
+        <p class="sons-label">Сарыбастың он ұлы</p>
+        <ul class="sons-tree">
           <li>Байтоқа</li>
           <li>Қожаберген</li>
           <li>Бопай</li>
